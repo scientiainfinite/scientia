@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientia - Personal Memory & Intelligence System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        :root {
+            /* Material 3 Color Palette */
+            --primary: #6750A4;
+            --primary-container: #EADDFF;
+            --secondary: #625B71;
+            --secondary-container: #E8DEF8;
+            --tertiary: #7D5260;
+            --tertiary-container: #FFD8E4;
+            --surface: #FEF7FF;
+            --surface-variant: #E7E0EC;
+            --background: #FEF7FF;
+            --error: #BA1A1A;
+            --error-container: #FFDAD6;
+            --on-primary: #FFFFFF;
+            --on-secondary: #FFFFFF;
+            --on-background: #1C1B1F;
+            --on-surface: #1C1B1F;
+            --outline: #79747E;
+            --outline-variant: #CAC4D0;
+            
+            /* Elevation shadows */
+            --elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --elevation-2: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+            --elevation-3: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+            --elevation-4: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+            
+            /* Animation speeds */
+            --transition-fast: 150ms;
+            --transition-medium: 300ms;
+            --transition-slow: 500ms;
+            
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-xxl: 48px;
+            
+            /* Border radius */
+            --border-radius-sm: 8px;
+            --border-radius-md: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-xl: 32px;
+            
+            /* Typography */
+            --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        .dark-theme {
+            --primary: #D0BCFF;
+            --primary-container: #4F378B;
+            --secondary: #CCC2DC;
+            --secondary-container: #4A4458;
+            --tertiary: #EFB8C8;
+            --tertiary-container: #633B48;
+            --surface: #1C1B1F;
+            --surface-variant: #49454F;
+            --background: #1C1B1F;
+            --error: #FFB4AB;
+            --error-container: #93000A;
+            --on-primary: #371E73;
+            --on-secondary: #332D41;
+            --on-background: #E6E1E5;
+            --on-surface: #E6E1E5;
+            --outline: #938F99;
+            --outline-variant: #49454F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color var(--transition-medium), color var(--transition-medium);
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background);
+            color: var(--on-background);
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--surface);
+            border-right: 1px solid var(--outline-variant);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transform: translateX(0);
+            transition: transform var(--transition-medium);
+        }
+        
+        .sidebar-header {
+            padding: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            border-bottom: 1px solid var(--outline-variant);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #9C27B0);
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+        
+        .nav-items {
+            flex: 1;
+            padding: var(--spacing-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--on-surface);
+            transition: background-color var(--transition-fast);
+        }
+        
+        .nav-item:hover {
+            background-color: var(--surface-variant);
+        }
+        
+        .nav-item.active {
+            background-color: var(--primary-container);
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .nav-item i {
+            width: 24px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--outline-variant);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: var(--spacing-lg);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-xl) var(--spacing-md) var(--spacing-xxl);
+            border-radius: var(--border-radius-xl);
+            border: 1px solid var(--outline-variant);
+            background-color: var(--surface);
+            color: var(--on-surface);
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(103, 80, 164, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: var(--spacing-lg);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--outline);
+        }
+        
+        .actions {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+        
+        .icon-button {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--surface);
+            color: var(--on-surface);
+            border: none;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+            position: relative;
+        }
+        
+        .icon-button:hover {
+            background-color: var(--surface-variant);
+        }
+        
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: var(--error);
+            color: white;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .theme-toggle {
+            margin-left: var(--spacing-sm);
+        }
+        
+        /* Dashboard Content */
+        .dashboard-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+        
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary-container), var(--secondary-container));
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            color: var(--on-background);
+            box-shadow: var(--elevation-2);
+            animation: fadeInUp var(--transition-slow);
+        }
+        
+        .welcome-card h1 {
+            margin-bottom: var(--spacing-sm);
+            font-size: 2rem;
+        }
+        
+        .welcome-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .stat-card {
+            background-color: var(--surface);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--elevation-1);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+            animation: fadeInUp var(--transition-slow);
+            animation-fill-mode: both;
+        }
+        
+        .stat-card:nth-child(2) { animation-delay: 100ms; }
+        .stat-card:nth-child(3) { animation-delay: 200ms; }
+        .stat-card:nth-child(4) { animation-delay: 300ms; }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--elevation-3);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .stat-icon.notes {
+            background-color: rgba(103, 80, 164, 0.1);
+            color: var(--primary);
+        }
+        
+        .stat-icon.media {
+            background-color: rgba(33, 150, 243, 0.1);
+            color: #2196F3;
+        }
+        
+        .stat-icon.ai {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+        
+        .stat-icon.study {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: #FF9800;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .stat-label {
+            color: var(--outline);
+            font-size: 0.9rem;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+        }
+        
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .note-card {
+            background-color: var(--surface);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--elevation-1);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+            cursor: pointer;
+            animation: fadeInUp var(--transition-slow);
+            animation-fill-mode: both;
+        }
+        
+        .note-card:nth-child(2) { animation-delay: 100ms; }
+        .note-card:nth-child(3) { animation-delay: 200ms; }
+        
+        .note-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--elevation-3);
+        }
+        
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .note-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .note-date {
+            font-size: 0.85rem;
+            color: var(--outline);
+        }
+        
+        .note-tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-md);
+        }
+        
+        .tag {
+            background-color: var(--surface-variant);
+            color: var(--on-surface);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+        }
+        
+        .tag.health { background-color: #E8F5E9; color: #2E7D32; }
+        .tag.study { background-color: #E3F2FD; color: #1565C0; }
+        .tag.work { background-color: #F3E5F5; color: #7B1FA2; }
+        .tag.personal { background-color: #FFF3E0; color: #EF6C00; }
+        
+        .note-preview {
+            color: var(--outline);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .note-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+        
+        .note-action {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--surface-variant);
+            color: var(--on-surface);
+            border: none;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .note-action:hover {
+            background-color: var(--outline-variant);
+        }
+        
+        .reminders-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+        
+        .reminder-card {
+            background-color: var(--surface);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-md);
+            box-shadow: var(--elevation-1);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            animation: fadeInUp var(--transition-slow);
+            animation-fill-mode: both;
+        }
+        
+        .reminder-card:nth-child(2) { animation-delay: 100ms; }
+        .reminder-card:nth-child(3) { animation-delay: 200ms; }
+        
+        .reminder-time {
+            font-weight: 600;
+            min-width: 70px;
+        }
+        
+        .reminder-content {
+            flex: 1;
+        }
+        
+        .reminder-title {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        
+        .reminder-note {
+            font-size: 0.85rem;
+            color: var(--outline);
+        }
+        
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: var(--spacing-xl);
+            right: var(--spacing-xl);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--elevation-4);
+            cursor: pointer;
+            z-index: 90;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+            border: none;
+        }
+        
+        .fab:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(103, 80, 164, 0.4);
+        }
+        
+        /* Bottom Navigation for Mobile */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--surface);
+            border-top: 1px solid var(--outline-variant);
+            padding: var(--spacing-sm) var(--spacing-md);
+            z-index: 100;
+        }
+        
+        .bottom-nav-items {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--on-surface);
+            transition: background-color var(--transition-fast);
+            min-width: 64px;
+        }
+        
+        .bottom-nav-item.active {
+            color: var(--primary);
+        }
+        
+        .bottom-nav-item i {
+            font-size: 1.25rem;
+        }
+        
+        .bottom-nav-label {
+            font-size: 0.75rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding-bottom: 80px; /* Space for bottom nav */
+            }
+            
+            .bottom-nav {
+                display: block;
+            }
+            
+            .fab {
+                bottom: 80px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-card h1 {
+                font-size: 1.5rem;
+            }
+            
+            .welcome-card p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .search-container {
+                max-width: 100%;
+            }
+            
+            .actions {
+                justify-content: space-between;
+            }
+        }
+        
+        /* Overlay for sidebar on mobile */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            display: none;
+        }
+        
+        .sidebar-overlay.active {
+            display: block;
+        }
+        
+        /* Modal for creating new note */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-medium), visibility var(--transition-medium);
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--surface);
+            border-radius: var(--border-radius-xl);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--elevation-4);
+            transform: translateY(20px);
+            transition: transform var(--transition-medium);
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--outline-variant);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--on-surface);
+        }
+        
+        .modal-close:hover {
+            background-color: var(--surface-variant);
+        }
+        
+        .modal-body {
+            flex: 1;
+            padding: var(--spacing-lg);
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--outline-variant);
+            background-color: var(--surface);
+            color: var(--on-surface);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(103, 80, 164, 0.2);
+        }
+        
+        .textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+        
+        .modal-footer {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--outline-variant);
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+        }
+        
+        .btn {
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--border-radius-md);
+            border: none;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color var(--transition-fast), transform var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--on-primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #5A4D93;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--surface-variant);
+            color: var(--on-surface);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--outline-variant);
+        }
+        
+        /* Rich text editor toolbar */
+        .editor-toolbar {
+            display: flex;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-sm);
+            background-color: var(--surface-variant);
+            border-radius: var(--border-radius-md);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .toolbar-button {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--on-surface);
+        }
+        
+        .toolbar-button:hover {
+            background-color: var(--outline-variant);
+        }
+        
+        .toolbar-button.active {
+            background-color: var(--primary-container);
+            color: var(--primary);
+        }
+        
+        /* AI Assistant Panel */
+        .ai-assistant {
+            position: fixed;
+            bottom: var(--spacing-xl);
+            left: var(--spacing-xl);
+            width: 400px;
+            max-width: 90vw;
+            background-color: var(--surface);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--elevation-4);
+            z-index: 95;
+            transform: translateY(100px);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform var(--transition-medium), opacity var(--transition-medium), visibility var(--transition-medium);
+        }
+        
+        .ai-assistant.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .ai-header {
+            padding: var(--spacing-lg);
+            background-color: var(--primary-container);
+            color: var(--primary);
+            border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ai-body {
+            padding: var(--spacing-lg);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .ai-message {
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            background-color: var(--surface-variant);
+        }
+        
+        .ai-message.user {
+            background-color: var(--primary-container);
+            color: var(--primary);
+            margin-left: var(--spacing-xl);
+        }
+        
+        .ai-input-container {
+            display: flex;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--outline-variant);
+        }
+        
+        .ai-input {
+            flex: 1;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--outline-variant);
+            background-color: var(--surface);
+            color: var(--on-surface);
+            outline: none;
+        }
+        
+        /* Utility classes */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <span>Scientia</span>
+                </div>
+            </div>
+            
+            <div class="nav-items">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>All Notes</span>
+                    <span style="margin-left: auto; font-size: 0.85rem; color: var(--outline);">1,247</span>
+                </a>
+                <a href="#" class="nav-item" data-view="media">
+                    <i class="fas fa-images"></i>
+                    <span>Media Library</span>
+                    <span style="margin-left: auto; font-size: 0.85rem; color: var(--outline);">348</span>
+                </a>
+                <a href="#" class="nav-item" data-view="reminders">
+                    <i class="fas fa-bell"></i>
+                    <span>Reminders</span>
+                    <span style="margin-left: auto; font-size: 0.85rem; color: var(--outline);">5</span>
+                </a>
+                <a href="#" class="nav-item" data-view="study">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Study Tools</span>
+                </a>
+                <a href="#" class="nav-item" data-view="ai">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Assistant</span>
+                </a>
+                <a href="#" class="nav-item" data-view="folders">
+                    <i class="fas fa-folder"></i>
+                    <span>Folders</span>
+                </a>
+                <a href="#" class="nav-item" data-view="tags">
+                    <i class="fas fa-tags"></i>
+                    <span>Tags</span>
+                </a>
+                <div style="margin-top: auto;"></div>
+                <a href="#" class="nav-item" data-view="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" id="help-button">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">AJ</div>
+                    <div>
+                        <div style="font-weight: 500;">Alex Johnson</div>
+                        <div style="font-size: 0.85rem; color: var(--outline);">alex@example.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlay for sidebar on mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="menu-toggle icon-button" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search your memory... or ask AI">
+                </div>
+                
+                <div class="actions">
+                    <button class="icon-button" id="aiButton" title="Ask AI Assistant">
+                        <i class="fas fa-robot"></i>
+                    </button>
+                    <button class="icon-button" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="icon-button theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content" id="dashboardView">
+                <div class="welcome-card">
+                    <h1>Welcome back, Alex! 👋</h1>
+                    <p>Your digital brain has 1,247 memories stored. You have 5 reminders today. Ask me anything about your stored knowledge.</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon notes">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <i class="fas fa-ellipsis-v" style="color: var(--outline); cursor: pointer;"></i>
+                        </div>
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-label">Total Notes</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon media">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <i class="fas fa-ellipsis-v" style="color: var(--outline); cursor: pointer;"></i>
+                        </div>
+                        <div class="stat-value">348</div>
+                        <div class="stat-label">Media Files</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon ai">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <i class="fas fa-ellipsis-v" style="color: var(--outline); cursor: pointer;"></i>
+                        </div>
+                        <div class="stat-value">892</div>
+                        <div class="stat-label">AI Actions This Month</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon study">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <i class="fas fa-ellipsis-v" style="color: var(--outline); cursor: pointer;"></i>
+                        </div>
+                        <div class="stat-value">42</div>
+                        <div class="stat-label">Study Sessions</div>
+                    </div>
+                </div>
+                
+                <div class="content-grid">
+                    <div>
+                        <div class="section-title">
+                            <i class="fas fa-clock" style="color: var(--primary);"></i>
+                            <span>Recent Notes</span>
+                        </div>
+                        
+                        <div class="notes-grid">
+                            <div class="note-card">
+                                <div class="note-header">
+                                    <div>
+                                        <div class="note-title">Ayurveda Principles for Daily Life</div>
+                                        <div class="note-date">Today, 10:30 AM</div>
+                                    </div>
+                                    <div class="note-actions">
+                                        <button class="note-action">
+                                            <i class="fas fa-star"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="note-preview">
+                                    Ayurveda emphasizes balance between body, mind, and spirit. Key principles include following daily routines (Dinacharya), eating according to your dosha, and practicing mindfulness...
+                                </div>
+                                <div class="note-tags">
+                                    <span class="tag health">Health</span>
+                                    <span class="tag personal">Personal</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-card">
+                                <div class="note-header">
+                                    <div>
+                                        <div class="note-title">Machine Learning Notes</div>
+                                        <div class="note-date">Yesterday, 3:45 PM</div>
+                                    </div>
+                                    <div class="note-actions">
+                                        <button class="note-action">
+                                            <i class="fas fa-star"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="note-preview">
+                                    Neural networks consist of layers: input, hidden, and output. Backpropagation is used to adjust weights. Common activation functions include ReLU, Sigmoid, and Tanh...
+                                </div>
+                                <div class="note-tags">
+                                    <span class="tag study">Study</span>
+                                    <span class="tag work">Work</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-card">
+                                <div class="note-header">
+                                    <div>
+                                        <div class="note-title">Project Timeline & Milestones</div>
+                                        <div class="note-date">Mar 12, 2025</div>
+                                    </div>
+                                    <div class="note-actions">
+                                        <button class="note-action">
+                                            <i class="fas fa-star"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="note-preview">
+                                    Q1: Research and planning. Q2: Development phase 1. Q3: Testing and iteration. Q4: Launch and post-launch support. Key stakeholders: Marketing, Engineering, Design...
+                                </div>
+                                <div class="note-tags">
+                                    <span class="tag work">Work</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="section-title">
+                            <i class="fas fa-bell" style="color: #FF9800;"></i>
+                            <span>Today's Reminders</span>
+                        </div>
+                        
+                        <div class="reminders-list">
+                            <div class="reminder-card">
+                                <div class="reminder-time">10:00 AM</div>
+                                <div class="reminder-content">
+                                    <div class="reminder-title">Morning Meditation</div>
+                                    <div class="reminder-note">Daily 20-minute mindfulness session</div>
+                                </div>
+                                <button class="note-action">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="reminder-card">
+                                <div class="reminder-time">2:30 PM</div>
+                                <div class="reminder-content">
+                                    <div class="reminder-title">Team Meeting</div>
+                                    <div class="reminder-note">Weekly sync with engineering team</div>
+                                </div>
+                                <button class="note-action">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="reminder-card">
+                                <div class="reminder-time">7:00 PM</div>
+                                <div class="reminder-content">
+                                    <div class="reminder-title">Study Session</div>
+                                    <div class="reminder-note">Review machine learning flashcards</div>
+                                </div>
+                                <button class="note-action">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="section-title" style="margin-top: var(--spacing-xl);">
+                            <i class="fas fa-lightbulb" style="color: #4CAF50;"></i>
+                            <span>AI Suggestions</span>
+                        </div>
+                        
+                        <div class="note-card">
+                            <div class="note-header">
+                                <div>
+                                    <div class="note-title">Create Flashcards</div>
+                                </div>
+                                <i class="fas fa-robot" style="color: var(--primary);"></i>
+                            </div>
+                            <div class="note-preview">
+                                I detected 3 study-related notes from yesterday. Would you like me to create flashcards for your machine learning concepts?
+                            </div>
+                            <div class="note-actions">
+                                <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;">
+                                    <i class="fas fa-plus"></i>
+                                    Create Flashcards
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other Views (Hidden by Default) -->
+            <div class="dashboard-content hidden" id="notesView">
+                <h1 style="margin-bottom: var(--spacing-lg);">All Notes (1,247)</h1>
+                <p>This would show the full notes management interface with filtering, sorting, and grid/list views.</p>
+            </div>
+            
+            <div class="dashboard-content hidden" id="settingsView">
+                <h1 style="margin-bottom: var(--spacing-lg);">Settings</h1>
+                <p>This would show the settings panel with theme, notifications, backup, and account options.</p>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation for Mobile -->
+        <div class="bottom-nav">
+            <div class="bottom-nav-items">
+                <a href="#" class="bottom-nav-item active" data-view="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span class="bottom-nav-label">Home</span>
+                </a>
+                <a href="#" class="bottom-nav-item" data-view="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <span class="bottom-nav-label">Notes</span>
+                </a>
+                <a href="#" class="bottom-nav-item" data-view="ai">
+                    <i class="fas fa-robot"></i>
+                    <span class="bottom-nav-label">AI</span>
+                </a>
+                <a href="#" class="bottom-nav-item" data-view="reminders">
+                    <i class="fas fa-bell"></i>
+                    <span class="bottom-nav-label">Reminders</span>
+                </a>
+                <a href="#" class="bottom-nav-item" data-view="settings">
+                    <i class="fas fa-cog"></i>
+                    <span class="bottom-nav-label">Settings</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Floating Action Button -->
+        <button class="fab" id="fabButton">
+            <i class="fas fa-plus"></i>
+        </button>
+        
+        <!-- AI Assistant Panel -->
+        <div class="ai-assistant" id="aiAssistant">
+            <div class="ai-header">
+                <div>
+                    <div style="font-weight: 600;">Ask Scientia</div>
+                    <div style="font-size: 0.85rem;">Your Personal AI Assistant</div>
+                </div>
+                <button class="icon-button" id="closeAiButton" style="background-color: transparent; color: var(--primary);">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ai-body">
+                <div class="ai-message">
+                    <strong>Scientia:</strong> Hello! I'm your personal AI assistant. I can help you search your memory, summarize notes, create flashcards, and much more. What would you like to know?
+                </div>
+                <div class="ai-message user">
+                    <strong>You:</strong> Find my notes about Ayurveda
+                </div>
+                <div class="ai-message">
+                    <strong>Scientia:</strong> I found 24 notes related to Ayurveda in your memory. The most recent is "Ayurveda Principles for Daily Life" from today. Would you like me to show them all or summarize the key points?
+                </div>
+            </div>
+            <div class="ai-input-container">
+                <input type="text" class="ai-input" placeholder="Ask me anything about your memory...">
+                <button class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Modal for Creating New Note -->
+        <div class="modal" id="noteModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Create New Note</div>
+                    <button class="modal-close" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-input" id="noteTitle" placeholder="Note title...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Content</label>
+                        <div class="editor-toolbar">
+                            <button class="toolbar-button" title="Bold"><i class="fas fa-bold"></i></button>
+                            <button class="toolbar-button" title="Italic"><i class="fas fa-italic"></i></button>
+                            <button class="toolbar-button" title="Underline"><i class="fas fa-underline"></i></button>
+                            <div style="width: 1px; background-color: var(--outline-variant); margin: 0 8px;"></div>
+                            <button class="toolbar-button" title="Bulleted List"><i class="fas fa-list-ul"></i></button>
+                            <button class="toolbar-button" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                            <button class="toolbar-button" title="Insert Link"><i class="fas fa-link"></i></button>
+                            <button class="toolbar-button" title="Insert Image"><i class="fas fa-image"></i></button>
+                            <div style="width: 1px; background-color: var(--outline-variant); margin: 0 8px;"></div>
+                            <button class="toolbar-button" title="Code Block"><i class="fas fa-code"></i></button>
+                            <button class="toolbar-button" title="Table"><i class="fas fa-table"></i></button>
+                        </div>
+                        <textarea class="form-input textarea" id="noteContent" placeholder="Start typing your note here..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tags</label>
+                        <input type="text" class="form-input" id="noteTags" placeholder="Add tags separated by commas...">
+                        <div class="note-tags" style="margin-top: var(--spacing-sm);">
+                            <span class="tag health">Health</span>
+                            <span class="tag study">Study</span>
+                            <span class="tag work">Work</span>
+                            <span class="tag personal">Personal</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Folder</label>
+                        <select class="form-input" id="noteFolder">
+                            <option value="">Select a folder</option>
+                            <option value="general">General</option>
+                            <option value="work">Work</option>
+                            <option value="study">Study</option>
+                            <option value="personal">Personal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <input type="checkbox" id="notePermanent"> Mark as Permanent Memory
+                        </label>
+                        <p style="font-size: 0.9rem; color: var(--outline); margin-top: 4px;">
+                            Permanent notes are end-to-end encrypted and cannot be deleted without password confirmation.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelNote">
+                        Cancel
+                    </button>
+                    <button class="btn btn-primary" id="saveNote">
+                        <i class="fas fa-save"></i>
+                        Save Note
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const menuToggle = document.getElementById('menuToggle');
+        const themeToggle = document.getElementById('themeToggle');
+        const fabButton = document.getElementById('fabButton');
+        const noteModal = document.getElementById('noteModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelNote = document.getElementById('cancelNote');
+        const saveNote = document.getElementById('saveNote');
+        const aiButton = document.getElementById('aiButton');
+        const aiAssistant = document.getElementById('aiAssistant');
+        const closeAiButton = document.getElementById('closeAiButton');
+        const navItems = document.querySelectorAll('.nav-item');
+        const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
+        const views = {
+            dashboard: document.getElementById('dashboardView'),
+            notes: document.getElementById('notesView'),
+            settings: document.getElementById('settingsView')
+        };
+        
+        // Ripple effect for buttons
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement('span');
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add('ripple');
+            
+            const ripple = button.getElementsByClassName('ripple')[0];
+            
+            if (ripple) {
+                ripple.remove();
+            }
+            
+            button.appendChild(circle);
+        }
+        
+        // Initialize ripple effect on all buttons
+        const buttons = document.querySelectorAll('.icon-button, .btn, .note-action, .fab');
+        buttons.forEach(button => {
+            button.addEventListener('click', createRipple);
+        });
+        
+        // Toggle Sidebar on Mobile
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+        });
+        
+        // Close sidebar when clicking overlay
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+        });
+        
+        // Toggle Theme
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                themeToggle.title = "Switch to Light Mode";
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                themeToggle.title = "Switch to Dark Mode";
+            }
+        });
+        
+        // Show/Hide Note Modal
+        fabButton.addEventListener('click', () => {
+            noteModal.classList.add('active');
+            document.getElementById('noteTitle').focus();
+        });
+        
+        // Close Note Modal
+        function closeNoteModal() {
+            noteModal.classList.remove('active');
+        }
+        
+        closeModal.addEventListener('click', closeNoteModal);
+        cancelNote.addEventListener('click', closeNoteModal);
+        
+        // Save Note
+        saveNote.addEventListener('click', () => {
+            const title = document.getElementById('noteTitle').value;
+            const content = document.getElementById('noteContent').value;
+            const tags = document.getElementById('noteTags').value;
+            const isPermanent = document.getElementById('notePermanent').checked;
+            
+            if (!title.trim()) {
+                alert('Please enter a note title');
+                return;
+            }
+            
+            // In a real app, this would send data to the backend
+            console.log('Saving note:', { title, content, tags, isPermanent });
+            
+            // Show success message
+            alert(`Note "${title}" saved successfully!`);
+            
+            // Reset form and close modal
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+            document.getElementById('noteTags').value = '';
+            document.getElementById('notePermanent').checked = false;
+            
+            closeNoteModal();
+        });
+        
+        // Toggle AI Assistant
+        aiButton.addEventListener('click', () => {
+            aiAssistant.classList.toggle('active');
+        });
+        
+        closeAiButton.addEventListener('click', () => {
+            aiAssistant.classList.remove('active');
+        });
+        
+        // Switch between views
+        function switchView(viewId) {
+            // Hide all views
+            Object.values(views).forEach(view => {
+                if (view) view.classList.add('hidden');
+            });
+            
+            // Show selected view
+            if (views[viewId]) {
+                views[viewId].classList.remove('hidden');
+            }
+            
+            // Update active state in sidebar
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-view') === viewId) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Update active state in bottom nav
+            bottomNavItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-view') === viewId) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Close sidebar on mobile after selection
+            if (window.innerWidth < 1024) {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+            }
+        }
+        
+        // Add event listeners to navigation items
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const viewId = item.getAttribute('data-view');
+                switchView(viewId);
+            });
+        });
+        
+        bottomNavItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const viewId = item.getAttribute('data-view');
+                switchView(viewId);
+            });
+        });
+        
+        // Initialize toolbar button interactions
+        const toolbarButtons = document.querySelectorAll('.toolbar-button');
+        toolbarButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                button.classList.toggle('active');
+            });
+        });
+        
+        // Handle search input
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = searchInput.value.trim();
+                if (query) {
+                    if (query.toLowerCase().includes('ai') || query.toLowerCase().includes('ask')) {
+                        // Show AI assistant for AI queries
+                        aiAssistant.classList.add('active');
+                    } else {
+                        // Perform search
+                        alert(`Searching for: "${query}"\n\nIn a real app, this would search through your notes, images, PDFs, and audio files.`);
+                    }
+                }
+            }
+        });
+        
+        // Handle note card interactions
+        const noteCards = document.querySelectorAll('.note-card');
+        noteCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Don't trigger if clicking on an action button
+                if (!e.target.closest('.note-action')) {
+                    alert('Opening note in editor...\n\nIn a real app, this would open the note in full editing mode.');
+                }
+            });
+        });
+        
+        // Handle reminder completion
+        const reminderButtons = document.querySelectorAll('.reminder-card .note-action');
+        reminderButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const reminderCard = button.closest('.reminder-card');
+                reminderCard.style.opacity = '0.5';
+                setTimeout(() => {
+                    reminderCard.remove();
+                }, 300);
+            });
+        });
+        
+        // Initialize with dashboard view
+        switchView('dashboard');
+        
+        // Check for PWA support and prompt installation
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then(registration => {
+                    console.log('SW registered: ', registration);
+                }).catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+            });
+        }
+        
+        // Check if app is running as PWA
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // In a real app, you would show an install button
+            console.log('PWA install prompt available');
+        });
+        
+        // Handle offline/online status
+        window.addEventListener('online', () => {
+            console.log('App is online, syncing data...');
+            // In a real app, sync offline changes with server
+        });
+        
+        window.addEventListener('offline', () => {
+            console.log('App is offline, using local cache');
+            // In a real app, show offline indicator
+        });
+    </script>
+</body>
+</html>
